@@ -623,6 +623,38 @@ body {
 }
 
 /* ===== BibTeX ===== */
+.bibtex-block {
+  position: relative;
+}
+
+.bibtex-copy {
+  position: absolute;
+  top: 0.875rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: #334155;
+  color: #f8fafc;
+  font: 500 0.875rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.bibtex-copy:hover,
+.bibtex-copy:focus-visible {
+  background: #475569;
+  border-color: #cbd5e1;
+}
+
+@media screen and (max-width: 768px) {
+  .bibtex-block pre {
+    padding-top: 3.75rem;
+  }
+}
+
 pre {
   border-radius: 12px;
   background: #1e293b;

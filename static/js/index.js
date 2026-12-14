@@ -1,5 +1,29 @@
 window.HELP_IMPROVE_VIDEOJS = false;
 
+document.addEventListener('DOMContentLoaded', function() {
+  const button = document.querySelector('.bibtex-copy');
+  if (!button) return;
+
+  const code = document.querySelector('#BibTeX code');
+  const label = button.querySelector('span');
+  let resetTimer;
+
+  button.addEventListener('click', async function() {
+    clearTimeout(resetTimer);
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      label.textContent = 'Copied!';
+    } catch {
+      // Leave the citation selected when clipboard access is unavailable.
+      window.getSelection().selectAllChildren(code);
+      label.textContent = 'Copy manually';
+    }
+    resetTimer = setTimeout(() => {
+      label.textContent = 'Copy';
+    }, 2500);
+  });
+});
+
 $(document).ready(function() {
     // Navbar burger toggle
     $(".navbar-burger").click(function() {
